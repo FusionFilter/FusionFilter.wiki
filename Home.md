@@ -30,4 +30,5 @@ Then, unpack the data resources and index the resources like so:
 Once the build is complete, you then refer to the above resource directory via the '--genome_lib_dir' parameter of the CTAT utility to be executed.
 
 
+>If you want to build a resource data set for another genome and corresponding reference annotation set, see our documentation on [Building a Custom FusionFilter Dataset](Building-a-Custom-FusionFilter-Dataset).
 
