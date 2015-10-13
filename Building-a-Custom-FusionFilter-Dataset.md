@@ -6,6 +6,8 @@ To build a custom FusionFilter dataset, you require a genome in FASTA format (eg
 * lowercase-mask repetitive regions in the cDNA fasta file
 * perform a BLASTN all-vs-all search of the cDNA sequences.
 
+>If you're using a GTF file from Gencode, extract just the 'exon' records, and consider restricting the GTF to only the protein-coding genes to reduce false positive rates.
+
 Each of these steps is detailed below.
 
 ## Extract cDNA sequences
