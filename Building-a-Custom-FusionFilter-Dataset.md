@@ -48,6 +48,25 @@ Using the repeat-masked 'cDNA_seqs.fa' file, perform an all-vs-all BLASTN search
      blastn -query cDNA_seqs.fa -db cDNA_seqs.fa \
             -max_target_seqs 10000 -outfmt 6 \
             -evalue 1e-3 -num_threads 1 -lcase_masking \
+            -num_threads ${CPU}
             -word_size 11  >  blast_pairs.outfmt6
 
+>Set the ${CPU} parameter to the number of threads. If you want the blast much faster in parallel on a computing grid, see options such as [HpcGridRunner](http://hpcgridrunner.github.io)
 
+Replace the transcript identifiers in the blast output with gene symbols by then running:
+
+     FusionFilter/util/blast_outfmt6_replace_trans_id_w_gene_symbol.pl \
+             cDNA_seqs.fa blast_pairs.outfmt6 > blast_pairs.gene_syms.outfmt6
+
+
+## Prep the Custom FusionFilter Dataset
+
+Using your initial genome.fa and transcripts.GTF file, along with your cDNA_seqs.fa and blast-pair data, run the following to build the required indexes:
+
+     FusionFilter/prep_genome_lib.pl \
+               --genome_fa genome.fa \
+               --gtf transcripts.GTF \
+               --blast_pairs blast_pairs.gene_syms.outfmt6 \
+               --cdna_fa cDNA_seqs.fa
+
+And now you're ready to run any of the CTAT Fusion-finding utilities.
