@@ -55,10 +55,10 @@ Using the repeat-masked 'cDNA_seqs.fa' file, perform an all-vs-all BLASTN search
 
 >Set the ${CPU} parameter to the number of threads. If you want the blast much faster in parallel on a computing grid, see options such as [HpcGridRunner](http://hpcgridrunner.github.io)
 
-Replace the transcript identifiers in the blast output with gene symbols by then running:
+Replace the transcript identifiers in the blast output with gene symbols (and gzipping output) by then running:
 
      FusionFilter/util/blast_outfmt6_replace_trans_id_w_gene_symbol.pl \
-             cDNA_seqs.fa blast_pairs.outfmt6 > blast_pairs.gene_syms.outfmt6
+             cDNA_seqs.fa blast_pairs.outfmt6  | gzip > blast_pairs.gene_syms.outfmt6.gz
 
 
 ## Prep the Custom FusionFilter Dataset
