@@ -68,7 +68,7 @@ Using your initial genome.fa and transcripts.GTF file, along with your cDNA_seqs
      FusionFilter/prep_genome_lib.pl \
                --genome_fa genome.fa \
                --gtf transcripts.GTF \
-               --blast_pairs blast_pairs.gene_syms.outfmt6 \
+               --blast_pairs blast_pairs.gene_syms.outfmt6.gz \
                --cdna_fa cDNA_seqs.fa
 
 And now you're ready to run any of the CTAT Fusion-finding utilities.
