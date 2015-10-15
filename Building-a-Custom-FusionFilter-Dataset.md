@@ -49,8 +49,8 @@ Using the repeat-masked 'cDNA_seqs.fa' file, perform an all-vs-all BLASTN search
      # perform the blastn search
      blastn -query cDNA_seqs.fa -db cDNA_seqs.fa \
             -max_target_seqs 10000 -outfmt 6 \
-            -evalue 1e-3 -num_threads 1 -lcase_masking \
-            -num_threads ${CPU}
+            -evalue 1e-3 -lcase_masking \
+            -num_threads ${CPU} \
             -word_size 11  >  blast_pairs.outfmt6
 
 >Set the ${CPU} parameter to the number of threads. If you want the blast much faster in parallel on a computing grid, see options such as [HpcGridRunner](http://hpcgridrunner.github.io)
