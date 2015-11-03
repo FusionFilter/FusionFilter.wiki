@@ -33,3 +33,6 @@ Once the build is complete, you then refer to the above resource directory via t
 
 >If you want to build a resource data set for another genome and corresponding reference annotation set, see our documentation on [Building a Custom FusionFilter Dataset](Building-a-Custom-FusionFilter-Dataset).
 
+## User support
+
+Contact us on our google group <https://groups.google.com/forum/#!forum/trinity_ctat_users>
