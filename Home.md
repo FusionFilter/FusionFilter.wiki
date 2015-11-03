@@ -5,7 +5,7 @@ FusionFilter provides a framework for filtering out fusion transcript prediction
 *  the two partners of a candidate fusion transcript share sequence similarity as determined by a BLAST search.
 *  one of the fusion partners is considered promiscuous in that it shows up as having multiple candidate fusion parters.
 
-The Trinity Cancer Transcriptome Analysis Toolkit (CTAT) includes multiple methods for identifying candidate fusion transcripts including [STAR-Fusion](http://star-fusion.github.io), ... others to be listed soon ..., and FusionFilter is used by each as a common framework for filtering out likely false positive predictions.
+The [Trinity Cancer Transcriptome Analysis Toolkit (CTAT)](https://github.com/NCIP/Trinity_CTAT/wiki) includes multiple methods for identifying candidate fusion transcripts including [STAR-Fusion](http://star-fusion.github.io), [DISCASM/GMAP-fusion](https://github.com/DISCASM/DISCASM/wiki), and [FusionInspector](https://github.com/FusionInspector/FusionInspector/wiki), and FusionFilter is used by each as a common framework for preparing targeted genomes and annotations for use by each system and for filtering out likely false positive fusion predictions.
 
 ## Installing FusionFilter
 
