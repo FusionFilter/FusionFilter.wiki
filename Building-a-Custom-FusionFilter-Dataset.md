@@ -44,10 +44,10 @@ The repeats masked by RepeatMasker, when run as above, are made lowercase.  When
 Using the repeat-masked 'cDNA_seqs.fa' file, perform an all-vs-all BLASTN search like so, using [BLAST+](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastDocs&DOC_TYPE=Download):
 
      # make the cDNA_seqs.fa file blastable
-     makeblastdb -in cDNA_seqs.fa -dbtype nucl
+     makeblastdb -in cDNA_seqs.fa.masked -dbtype nucl
 
      # perform the blastn search
-     blastn -query cDNA_seqs.fa -db cDNA_seqs.fa \
+     blastn -query cDNA_seqs.fa -db cDNA_seqs.fa.masked \
             -max_target_seqs 10000 -outfmt 6 \
             -evalue 1e-3 -lcase_masking \
             -num_threads ${CPU} \
