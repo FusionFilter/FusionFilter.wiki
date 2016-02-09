@@ -14,7 +14,7 @@ FusionFilter is included as a submodule within each of the Trinity CTAT Fusion r
 The data resources required for CTAT fusion transcript discovery in human RNA-Seq cancer samples is readily available at
 <https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/>, which includes the human genome, Gencode annotations, reference cDNA sequences, and coding annotations in gtf format.  Also included are precomputed BLAST+ results from an all-vs-all search of the transcript sequences.
 
-Alignment utilities used by Trinity CTAT include [STAR](https://github.com/alexdobin/STAR), [GMAP](http://research-pub.gene.com/gmap/), and [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml).  Be sure to have each installed and available for use via your PATH setting.
+Alignment utilities used by Trinity CTAT include [STAR](https://github.com/alexdobin/STAR), [GMAP](http://research-pub.gene.com/gmap/), and [Bowtie 1](http://bowtie-bio.sourceforge.net/index.shtml).  Be sure to have each installed and available for use via your PATH setting.
 
 Then, unpack the data resources and index the resources like so:
 
