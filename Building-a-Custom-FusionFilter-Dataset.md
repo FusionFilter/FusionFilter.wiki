@@ -14,7 +14,7 @@ Each of these steps is detailed below.
 
 Run the following to extract cDNA sequences from your genome based on your GTF annotation file:
 
-    %  FusionFilter/util/gtf_file_to_cDNA_seqs.pl  transcripts.GTF  genome.fa  > cDNA_seqs.fa
+    %  FusionFilter/util/gtf_file_to_feature_seqs.pl  transcripts.GTF  genome.fa cDNA > cDNA_seqs.fa
 
 The format of the 'cDNA_seqs.fa' should look like so:
 
@@ -61,14 +61,58 @@ Replace the transcript identifiers in the blast output with gene symbols (and gz
              cDNA_seqs.fa blast_pairs.outfmt6  | gzip > blast_pairs.gene_syms.outfmt6.gz
 
 
+## Optional, include Fusion annotations
+
+If you would like to include annotations for known fusions, create a file containing the format:
+
+     geneA--geneB(tab)some annotation text that describes this fusion
+     ...
+
+and you can also include individual gene annotations like so:
+
+     geneA(tab)any annotation I want to include for this gene symbol
+     ...
+
+
+For example:
+    ATIC--ALK       Cosmic{samples=99,mutations=12,papers=20},chimerdb_pubmed{Anaplastic large cell lymphoma (ALCL),Inflammatory myofibroblastic tumour}
+    ATL2--HNRPLL    YOSHIHARA_TCGA_num_samples[BRCA:1|LUAD:1],{Klijn_CCL:Lung=1}
+    ATM     ATM_serine/threonine_kinase,ArcherDX_panel,FoundationOne_panel
+    ATL1    atlastin_GTPase_1
+    ATL2    atlastin_GTPase_2
+    ATL3    atlastin_GTPase_3
+
+
+
+
 ## Prep the Custom FusionFilter Dataset
 
-Using your initial genome.fa and transcripts.GTF file, along with your cDNA_seqs.fa and blast-pair data, run the following to build the required indexes:
+Using your initial genome.fa and transcripts.GTF file, along with your cDNA_seqs.fa, blast-pair data, and Pfam results, run the following to build the required indexes:
 
      FusionFilter/prep_genome_lib.pl \
                --genome_fa genome.fa \
                --gtf transcripts.GTF \
                --blast_pairs blast_pairs.gene_syms.outfmt6.gz \
-               --cdna_fa cDNA_seqs.fa
+               --cdna_fa cDNA_seqs.fa \
+               (and optionally) --fusion_annot_lib /path/to/file/containing/fusion_annotations.txt
 
-And now you're ready to run any of the CTAT Fusion-finding utilities.
+
+## Optional: Include Pfam domains for proteins
+
+The above build process created a file 'ref_annot.pep' in the ctat_genome_lib_dir/ area. Copy this ref_annot.pep file to your workspace and use it in a search of Pfam like so:
+
+    % hmmscan --cpu 4 --domtblout PFAM.domtblout.dat Pfam-A.hmm ref_annot.pep 
+
+>Note, if you don't already have Pfam-A.hmm or hmmscan installed, download [Pfam](ftp://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.hmm.gz), install [hmmer3](http://hmmer.org/download.html), and 'hmmpress Pfam-A.hmm' before searching it as per above.
+
+Then gzip the Pfam results:
+
+    %  gzip PFAM.domtblout.dat
+
+Finally, index this file for use in the CTAT genome lib like so:
+
+    %  FusionFilter/util/index_pfam_domain_info.pl  \
+        --pfam_domains PFAM.domtblout.dat.gz \
+        --genome_lib_dir ctat_genome_lib_build_dir
+
+And now you're ready to run any of the CTAT Fusion-finding utilities, setting the --genome_lib_dir parameter of the CTAT fusion tools to the 'ctat_genome_lib_build_dir' defined and populated above.
