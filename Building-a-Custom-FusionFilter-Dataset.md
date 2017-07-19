@@ -116,3 +116,6 @@ Finally, index this file for use in the CTAT genome lib like so:
         --genome_lib_dir ctat_genome_lib_build_dir
 
 And now you're ready to run any of the CTAT Fusion-finding utilities, setting the --genome_lib_dir parameter of the CTAT fusion tools to the 'ctat_genome_lib_build_dir' defined and populated above.
+
+
+In case you're curious about any data formatting issues or required contents, please see examples for data sets we provide source data files and fully built CTAT genome libs at <https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/>
