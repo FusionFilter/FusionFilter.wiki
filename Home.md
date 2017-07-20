@@ -28,13 +28,19 @@ Then, unpack the data resources and index the resources like so:
 
 If you download a 'data source' build, then you need to execute the genome lib build process like so:
 
-     cd CTAT_resource_lib/
+     %  cd CTAT_resource_lib/
 
-     ${FusionFilter_HOME}/prep_genome_lib.pl \
+     %  ${FusionFilter_HOME}/prep_genome_lib.pl \
            --genome_fa ref_genome.fa \
            --gtf ref_annot.gtf \
            --blast_pairs blast_pairs.gene_syms.outfmt6.gz \
            --fusion_annot_lib fusion_lib.dat.gz
+
+and then separately index the included Pfam domain results:
+
+     %  ${FusionFilter_HOME}/util/index_pfam_domain_info.pl  \
+            --pfam_domains PFAM.domtblout.dat.gz \
+            --genome_lib_dir ctat_genome_lib_build_dir
 
 
 Once the build is complete, you then refer to the above resource directory via the '--genome_lib_dir' parameter of the CTAT utility to be executed.
