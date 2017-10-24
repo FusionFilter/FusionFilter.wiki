@@ -75,13 +75,14 @@ and you can also include individual gene annotations like so:
 
 
 For example:
+```
     ATIC--ALK       Cosmic{samples=99,mutations=12,papers=20},chimerdb_pubmed{Anaplastic large cell lymphoma (ALCL),Inflammatory myofibroblastic tumour}
     ATL2--HNRPLL    YOSHIHARA_TCGA_num_samples[BRCA:1|LUAD:1],{Klijn_CCL:Lung=1}
     ATM     ATM_serine/threonine_kinase,ArcherDX_panel,FoundationOne_panel
     ATL1    atlastin_GTPase_1
     ATL2    atlastin_GTPase_2
     ATL3    atlastin_GTPase_3
-
+```
 
 
 
