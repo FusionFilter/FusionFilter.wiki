@@ -93,8 +93,7 @@ Using your initial genome.fa and transcripts.GTF file, along with your cDNA_seqs
      FusionFilter/prep_genome_lib.pl \
                --genome_fa genome.fa \
                --gtf transcripts.GTF \
-               --blast_pairs blast_pairs.gene_syms.outfmt6.gz \
-               --cdna_fa cDNA_seqs.fa \
+               --blast_pairs blast_pairs.gene_syms.outfmt6.gz 
                (and optionally) --fusion_annot_lib /path/to/file/containing/fusion_annotations.txt
 
 
