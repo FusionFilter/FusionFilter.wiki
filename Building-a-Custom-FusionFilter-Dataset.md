@@ -47,7 +47,7 @@ Using the repeat-masked 'cDNA_seqs.fa' file, perform an all-vs-all BLASTN search
      makeblastdb -in cDNA_seqs.fa.masked -dbtype nucl
 
      # perform the blastn search
-     blastn -query cDNA_seqs.fa -db cDNA_seqs.fa.masked \
+     blastn -query cDNA_seqs.fa.masked -db cDNA_seqs.fa.masked \
             -max_target_seqs 10000 -outfmt 6 \
             -evalue 1e-3 -lcase_masking \
             -num_threads ${CPU} \
