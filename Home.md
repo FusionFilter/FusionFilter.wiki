@@ -31,20 +31,13 @@ If you download a 'data source' build, then you need to execute the genome lib b
      %  cd CTAT_resource_lib/
 
      %  ${FusionFilter_HOME}/prep_genome_lib.pl \
-           --genome_fa ref_genome.fa \
-           --gtf ref_annot.gtf \
-           --blast_pairs blast_pairs.gene_syms.outfmt6.gz \
-           --fusion_annot_lib fusion_lib.dat.gz
+                         --genome_fa ref_genome.fa \
+                         --gtf ref_annot.gtf \
+                         --fusion_annot_lib CTAT_HumanFusionLib.dat.gz \
+                         --annot_filter_rule AnnotFilterRule.pm \
+                         --pfam_db PFAM.domtblout.dat.gz
 
-and then separately index the included Pfam domain results:
-
-     %  ${FusionFilter_HOME}/util/index_pfam_domain_info.pl  \
-            --pfam_domains PFAM.domtblout.dat.gz \
-            --genome_lib_dir ctat_genome_lib_build_dir
-
-
-Once the build is complete, you then refer to the above resource directory via the '--genome_lib_dir' parameter of the CTAT utility to be executed.
-
+Once the build is complete, you then refer to the above resource directory via the '--genome_lib_dir' parameter of the CTAT utility to be executed, or set the path to an environmental variable 'CTAT_GENOME_LIB' to be conveniently auto-recognized among CTAT tools (where indicated as available).
 
 ## Building a Custom Genome Resource Library for Fusion Detection
 
