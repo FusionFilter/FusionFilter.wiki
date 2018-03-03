@@ -24,6 +24,7 @@ After having the above tools and database installed, the steps to build a CTAT g
     ${FUSION_FILTER_HOME}/prep_genome_lib.pl \
           --genome_fa genome.fa \
           --gtf transcripts.gtf \
+          --pfam_db /path/to/Pfam-A.hmm \
           --CPU 10  # number of threads 
 
           (and optionally) 
