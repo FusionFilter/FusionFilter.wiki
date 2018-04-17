@@ -35,12 +35,13 @@ If you download a 'data source' build, then you need to execute the genome lib b
                          --gtf ref_annot.gtf \
                          --fusion_annot_lib CTAT_HumanFusionLib.dat.gz \
                          --annot_filter_rule AnnotFilterRule.pm \
-                         --pfam_db PFAM.domtblout.dat.gz
+                         --pfam_db Pfam-A.hmm
+
+>Note, the Pfam results are already compiled for you in the source build. Just putting Pfam-A.hmm as the parameter value (even if it's not there) will trigger the system to just use the existing results.
 
 Once the build is complete, you then refer to the above resource directory via the '--genome_lib_dir' parameter of the CTAT utility to be executed, or set the path to an environmental variable 'CTAT_GENOME_LIB' to be conveniently auto-recognized among CTAT tools (where indicated as available).
 
 ## Building a Custom Genome Resource Library for Fusion Detection
-
 >If you want to build a resource data set for another genome or different corresponding reference annotation set, see our documentation on [Building a Custom FusionFilter Dataset](Building-a-Custom-FusionFilter-Dataset).
 
 ## User support
