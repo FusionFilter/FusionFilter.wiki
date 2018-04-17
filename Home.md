@@ -37,7 +37,7 @@ If you download a 'data source' build, then you need to execute the genome lib b
                          --annot_filter_rule AnnotFilterRule.pm \
                          --pfam_db Pfam-A.hmm
 
->Note, the Pfam results are already compiled for you in the source build. Just putting Pfam-A.hmm as the parameter value (even if it's not there) will trigger the system to just use the existing results.
+>Note, the Pfam results are already compiled for you in the source build. Just putting Pfam-A.hmm as the parameter value (even if it's not there) will trigger the system to just use the existing results.  Also, pre-computed blast results are provided in the source data lib, which will also just be used by the system automatically.  If you were building your own custom data lib (see bottom of page for info), the system would run pfam and blast to generate the required results.
 
 Once the build is complete, you then refer to the above resource directory via the '--genome_lib_dir' parameter of the CTAT utility to be executed, or set the path to an environmental variable 'CTAT_GENOME_LIB' to be conveniently auto-recognized among CTAT tools (where indicated as available).
 
