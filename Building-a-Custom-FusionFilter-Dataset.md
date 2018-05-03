@@ -1,6 +1,6 @@
-# Building a Custom FusionFilter Dataset
+# Building a Custom FusionFilter Dataset (aka. CTAT genome lib)
 
-To build a custom FusionFilter dataset, you require a genome in FASTA format (eg. 'genome.fa') and a gene annotation set in GTF format (eg. transcripts.GTF). 
+To build a custom FusionFilter dataset (CTAT genome lib), you require a genome in FASTA format (eg. 'genome.fa') and a gene annotation set in GTF format (eg. transcripts.GTF). 
 
 You will also need the following tools installed and available via your PATH setting.
 
