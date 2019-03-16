@@ -1,4 +1,4 @@
-# FusionFilter
+# FusionFilter - aka ctat-genome-lib-builder
 
 >Note, while FusionFilter was originally leveraged primarily by Trinity CTAT Fusion-finding tools, required for constructing the CTAT Genome library (processed sequences and annotations), the system is used more extensively now by other [Trinity CTAT components](https://github.com/NCIP/Trinity_CTAT/wiki).  Hence, the FusionFilter system is being migrated over to the new and more aptly named [ctat-genome-lib-builder project](https://github.com/NCIP/ctat-genome-lib-builder/wiki). Once all CTAT tools are migrated over, FusionFilter will be deprecated and replaced by ctat-genome-lib-builder. 
 
